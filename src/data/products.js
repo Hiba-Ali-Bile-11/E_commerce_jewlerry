@@ -1,0 +1,36 @@
+﻿import { productImages } from '../images/products'
+const catalog = [
+  ['Necklaces','Aurora Gold Necklace',48,'18k gold vermeil','A sculptural everyday chain with a soft golden glow.','A considered silhouette, finished by hand in luminous 18k gold vermeil. Made to be worn close and kept for years.'],
+  ['Necklaces','Diamond Heart Necklace',90,'Gold & lab diamond','A delicate heart pendant catches the light beautifully.','A refined heart pendant set with a brilliant, responsibly created stone on a fine gold chain.'],
+  ['Necklaces','Pearl Elegance Necklace',85,'Freshwater pearl','Lustrous pearls meet a modern, minimal setting.','Selected freshwater pearls are paired with a fine chain for a graceful, contemporary finish.'],
+  ['Necklaces','Celeste Pendant Necklace',15,'14k gold plated','A luminous pendant inspired by the evening sky.','A polished pendant hangs from a delicate chain, creating a subtle point of light for every day.'],
+  ['Necklaces','Golden Radiance Necklace',20,'18k gold vermeil','A bold yet effortless statement in warm gold.','Layered curves and a smooth finish bring a modern richness to this timeless necklace.'],
+  ['Earrings','Lumiere Gold Earrings',80,'18k gold vermeil','Sleek gold drops designed to move with you.','Light-catching sculptural drops bring effortless polish from morning to evening.'],
+  ['Earrings','Crystal Drop Earrings',25,'Gold & crystal','A graceful drop with a brilliant, delicate sparkle.','Clear stones meet warm gold in an elegant drop silhouette with a comfortable, secure post.'],
+  ['Earrings','Golden Hoop Earrings',60,'14k gold plated','The forever hoop, reimagined with a soft profile.','A beautifully balanced pair of polished hoops with a secure hinged closure.'],
+  ['Earrings','Pearl Blossom Earrings',95,'Freshwater pearl','Petite pearls bloom in a considered setting.','A sculptural blossom setting frames luminous freshwater pearls for a romantic finish.'],
+  ['Earrings','Royal Diamond Earrings',80,'Gold & lab diamond','Brilliant stones with quiet, timeless presence.','A refined pair of brilliant-stone studs set in polished gold, designed to become an heirloom.'],
+  ['Bracelets','Eternity Diamond Bracelet',60,'Gold & lab diamond','A line of light for lifeâ€™s most treasured moments.','Brilliant stones trace a delicate gold bracelet with a secure clasp and enduring elegance.'],
+  ['Bracelets','Classic Gold Bracelet',10,'18k gold vermeil','A fine chain bracelet made for daily wear.','A polished, lightweight chain with an adjustable fit and signature understated finish.'],
+  ['Bracelets','Pearl Charm Bracelet',35,'Freshwater pearl','A playful balance of pearl and polished gold.','Natural freshwater pearls and fine gold details create a bracelet that feels personal and refined.'],
+  ['Bracelets','Golden Grace Bracelet',60,'14k gold plated','An organic link bracelet with a fluid drape.','Softly sculpted links bring a confident glow to this easy-to-layer bracelet.'],
+  ['Bracelets','Crystal Tennis Bracelet',20,'Gold & crystal','A classic silhouette with a modern, delicate scale.','A continuous row of clear stones gives this refined bracelet a graceful, everyday sparkle.'],
+  ['Rings','Celeste Solitaire Ring',90,'Gold & lab diamond','A single brilliant stone, beautifully set.','A timeless solitaire setting with a bright, responsibly created center stone and polished band.'],
+  ['Rings','Royal Diamond Ring',20,'Gold & lab diamond','A luminous statement of lasting elegance.','A brilliant center stone is framed by delicate detail in a considered heirloom silhouette.'],
+  ['Rings','Golden Promise Ring',95,'18k gold vermeil','A sculptural band with a promise in every curve.','An expressive, comfortable band with a smooth polish and beautiful golden warmth.'],
+  ['Rings','Aurora Engagement Ring',80,'Gold & lab diamond','A graceful setting made for a once-in-a-lifetime yes.','An elegant engagement silhouette featuring a brilliant stone and refined claw setting.'],
+  ['Rings','Eternal Love Ring',45,'14k gold plated','Interlocking forms tell a story of connection.','Two fluid bands meet in a polished design made for everyday meaning and effortless stacking.'],
+  ['Watches','Royal Gold Watch',80,'Stainless steel & gold','A refined timepiece with a warm golden finish.','A clean dial and polished bracelet lend a quiet confidence to this versatile timepiece.'],
+  ['Watches','Classic Elegance Watch',40,'Stainless steel','Understated proportions, considered down to the minute.','A minimal dial meets a softly brushed bracelet in an elegant, everyday watch.'],
+  ['Watches','Diamond Luxury Watch',80,'Steel & crystal','A brilliant bezel frames a timeless dial.','A polished case with crystal accents and a refined dial brings a celebratory touch to every day.'],
+  ['Watches','Timeless Rose Watch',20,'Rose gold plated','A soft rose finish with modern, clean lines.','A delicate rose-toned case and bracelet pair with a clear dial for effortless sophistication.'],
+  ['Watches','Golden Heritage Watch',50,'Stainless steel & gold','A modern heirloom with a confident silhouette.','Thoughtful proportions and warm gold accents make this versatile watch a lasting favorite.'],
+  ['Jewelry Sets','Royal Bridal Jewelry Set',50,'Gold & crystal','A coordinated set for your most unforgettable day.','A harmonious necklace and earring pairing with luminous detailing and a beautifully balanced finish.'],
+  ['Jewelry Sets','Golden Elegance Set',60,'18k gold vermeil','A polished pairing that elevates every occasion.','A graceful necklace and matching earrings bring an effortless glow to celebrations and beyond.'],
+  ['Jewelry Sets','Pearl Luxury Set',40,'Freshwater pearl','Classic pearls, thoughtfully paired for modern life.','A luminous pearl necklace and matching studs create a timeless set with a fresh, modern spirit.'],
+  ['Jewelry Sets','Crystal Royal Set',80,'Gold & crystal','A radiant coordinated set with graceful presence.','A refined necklace and earring set designed to catch the light beautifully at every gathering.'],
+  ['Jewelry Sets','Eternal Beauty Set',60,'14k gold plated','A meaningful gift, ready to be treasured.','A delicate coordinated set with softly sculpted details and a warm, enduring finish.'],
+]
+export const categories = ['Necklaces','Earrings','Bracelets','Rings','Watches','Jewelry Sets']
+export const products = catalog.map(([category,name,price,quality,description,longDescription],i)=>({id:String(i+1),category,name,price,quality,description,longDescription,images:productImages[name]||[],stock:8+(i%17),rating:4.7+(i%4)*0.1,featured:i%3===0,bestseller:i%4===1,createdAt:`2026-${String((i%12)+1).padStart(2,'0')}-12`}))
+
