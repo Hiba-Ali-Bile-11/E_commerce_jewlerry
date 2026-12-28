@@ -26,40 +26,40 @@ export default function Cart() {
     <main className="min-h-screen bg-[#F5EFE8]">
 
       {/* PAGE HEADER */}
-      <section className="relative overflow-hidden bg-[#3A152B] px-5 py-14 sm:py-20">
-        <div className="pointer-events-none absolute -left-24 -top-24 h-80 w-80 rounded-full border border-[#B59461]/15" />
-        <div className="pointer-events-none absolute -bottom-36 -right-20 h-96 w-96 rounded-full border border-[#B59461]/15" />
+      <section className="relative overflow-hidden bg-[#3A152B] px-5 py-9 sm:py-12">
+      <div className="pointer-events-none absolute -left-20 -top-20 h-64 w-64 rounded-full border border-[#B59461]/15" />
+      <div className="pointer-events-none absolute -bottom-28 -right-16 h-72 w-72 rounded-full border border-[#B59461]/15" />
 
-        <div className="relative mx-auto max-w-[1400px]">
-          <Link
-            to="/shop"
-            className="mb-8 inline-flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[2px] text-white/60 transition-colors hover:text-[#D9BE91]"
-          >
-            <ArrowLeft size={15} />
-            Continue shopping
-          </Link>
+      <div className="relative mx-auto max-w-[1400px]">
+        <Link
+          to="/shop"
+          className="mb-5 inline-flex items-center gap-2 text-[9px] font-semibold uppercase tracking-[2px] text-white/60 transition-colors hover:text-[#D9BE91]"
+        >
+          <ArrowLeft size={13} />
+          Continue shopping
+        </Link>
 
-          <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
-            <div>
-              <span className="mb-4 flex items-center gap-2 text-[10px] font-semibold tracking-[3px] text-[#B59461]">
-                <Gem size={14} />
-                YOUR ELORIA SELECTION
-              </span>
+        <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+          <div>
+            <span className="mb-3 flex items-center gap-2 text-[9px] font-semibold tracking-[3px] text-[#B59461]">
+              <Gem size={12} />
+              YOUR ELORIA SELECTION
+            </span>
 
-              <h1 className="font-serif text-[43px] font-normal leading-tight text-white sm:text-6xl lg:text-[68px]">
-                Your shopping <i className="font-light text-[#D9BE91]">bag.</i>
-              </h1>
-            </div>
+            <h1 className="font-serif text-[34px] font-normal leading-tight text-white sm:text-5xl lg:text-[56px]">
+              Your shopping <i className="font-light text-[#D9BE91]">bag.</i>
+            </h1>
+          </div>
 
-            <div className="flex items-center gap-3 text-white/70">
-              <ShoppingBag size={19} className="text-[#B59461]" />
-              <span className="text-[11px] uppercase tracking-[2px]">
-                {cart.length} {cart.length === 1 ? "Item" : "Items"}
-              </span>
-            </div>
+          <div className="flex items-center gap-3 text-white/70">
+            <ShoppingBag size={17} className="text-[#B59461]" />
+            <span className="text-[10px] uppercase tracking-[2px]">
+              {cart.length} {cart.length === 1 ? "Item" : "Items"}
+            </span>
           </div>
         </div>
-      </section>
+      </div>
+    </section>
 
       {cart.length > 0 ? (
         <section className="mx-auto max-w-[1400px] px-5 py-12 sm:px-8 sm:py-16 lg:px-14">
@@ -296,7 +296,7 @@ export default function Cart() {
 
             <Link
               to="/shop"
-              className="group mx-auto mt-8 inline-flex items-center justify-center gap-3 bg-[#3A152B] px-9 py-5 text-[10px] font-semibold uppercase tracking-[2px] text-white transition-all duration-300 hover:bg-[#B59461] hover:text-[#3A152B]"
+              className="group mx-auto mt-8 inline-flex items-center justify-center gap-3 bg-[#3A152B] px-9 py-5 text-[10px] font-semibold uppercase tracking-[2px] text-white  transition-all duration-300 hover:bg-[#B59461] hover:text-[#3A152B]"
             >
               Explore the collection
               <ArrowRight

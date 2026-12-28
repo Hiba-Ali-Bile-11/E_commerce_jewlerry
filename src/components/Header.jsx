@@ -40,9 +40,10 @@ const Header = () => {
     `relative text-[13px] font-semibold tracking-[1.5px] uppercase transition-all duration-300
     after:absolute after:-bottom-2 after:left-0 after:h-[1px] after:bg-[#B59461]
     after:transition-all after:duration-300
-    ${isActive
-      ? "text-[#B59461] after:w-full"
-      : "text-white after:w-0 hover:text-[#B59461] hover:after:w-full"
+    ${
+      isActive
+        ? "text-[#B59461] after:w-full"
+        : "text-white after:w-0 hover:text-[#B59461] hover:after:w-full"
     }`;
 
   const closeMenu = () => {
@@ -98,11 +99,15 @@ const Header = () => {
           >
             <button
               onClick={() => setShopOpen(!shopOpen)}
+              aria-expanded={shopOpen}
               className={`flex items-center gap-1.5 text-[13px] font-semibold uppercase tracking-[1.5px] transition-colors duration-300 ${
-                shopOpen ? "text-[#B59461]" : "text-white hover:text-[#B59461]"
+                shopOpen
+                  ? "text-[#B59461]"
+                  : "text-white hover:text-[#B59461]"
               }`}
             >
               Shop
+
               <ChevronDown
                 size={15}
                 className={`transition-transform duration-300 ${
@@ -111,7 +116,7 @@ const Header = () => {
               />
             </button>
 
-            {/* DROPDOWN */}
+            {/* DESKTOP DROPDOWN */}
             <div
               className={`absolute left-1/2 top-full w-[245px] -translate-x-1/2 pt-7 transition-all duration-300 ${
                 shopOpen
@@ -120,20 +125,24 @@ const Header = () => {
               }`}
             >
               <div className="border-t-2 border-[#B59461] bg-[#F5EFE8] py-4 shadow-[0_15px_40px_rgba(0,0,0,0.2)]">
+
                 <div className="px-6 pb-3">
                   <span className="text-[10px] font-semibold tracking-[3px] text-[#B59461]">
                     EXPLORE COLLECTIONS
                   </span>
                 </div>
 
-                {categories.map((category, index) => (
+                {categories.map((category) => (
                   <Link
                     key={category.name}
                     to={category.path}
                     onClick={() => setShopOpen(false)}
-                    className="group flex items-center justify-between px-6 py-3 text-[13px] tracking-wide text-[#3A152B] transition-all duration-300 hover:bg-white hover:pl-8 hover:text-[#B59461]"
+                    className="group flex items-center justify-between px-6 py-3 !text-[#3A152B] text-[13px] tracking-wide transition-all duration-300 hover:bg-white hover:pl-8 hover:!text-[#B59461]"
                   >
-                    <span>{category.name}</span>
+                    <span className="!text-inherit">
+                      {category.name}
+                    </span>
+
                     <ArrowRight
                       size={14}
                       className="opacity-0 transition-all duration-300 group-hover:translate-x-1 group-hover:opacity-100"
@@ -162,7 +171,11 @@ const Header = () => {
             aria-label="Search"
             className="transition-all duration-300 hover:-translate-y-0.5 hover:text-[#B59461]"
           >
-            {searchOpen ? <X size={21} strokeWidth={1.5} /> : <Search size={21} strokeWidth={1.5} />}
+            {searchOpen ? (
+              <X size={21} strokeWidth={1.5} />
+            ) : (
+              <Search size={21} strokeWidth={1.5} />
+            )}
           </button>
 
           {/* WISHLIST */}
@@ -172,6 +185,7 @@ const Header = () => {
             className="relative transition-all duration-300 hover:-translate-y-0.5 hover:text-[#B59461]"
           >
             <Heart size={21} strokeWidth={1.5} />
+
             {wishlist?.length > 0 && (
               <span className="absolute -right-2 -top-2 flex h-[16px] min-w-[16px] items-center justify-center rounded-full bg-[#B59461] px-1 text-[9px] font-bold text-white">
                 {wishlist.length}
@@ -195,6 +209,7 @@ const Header = () => {
             className="relative transition-all duration-300 hover:-translate-y-0.5 hover:text-[#B59461]"
           >
             <ShoppingBag size={21} strokeWidth={1.5} />
+
             {count > 0 && (
               <span className="absolute -right-2 -top-2 flex h-[16px] min-w-[16px] items-center justify-center rounded-full bg-[#B59461] px-1 text-[9px] font-bold text-white">
                 {count}
@@ -208,7 +223,11 @@ const Header = () => {
             aria-label="Toggle menu"
             className="ml-1 transition-all duration-300 hover:text-[#B59461] lg:hidden"
           >
-            {open ? <X size={25} strokeWidth={1.5} /> : <Menu size={25} strokeWidth={1.5} />}
+            {open ? (
+              <X size={25} strokeWidth={1.5} />
+            ) : (
+              <Menu size={25} strokeWidth={1.5} />
+            )}
           </button>
         </div>
       </div>
@@ -242,9 +261,11 @@ const Header = () => {
           <div className="border-b border-white/10">
             <button
               onClick={() => setShopOpen(!shopOpen)}
+              aria-expanded={shopOpen}
               className="flex w-full items-center justify-between py-4 text-[13px] font-semibold uppercase tracking-[2px] text-white transition-colors hover:text-[#B59461]"
             >
               Shop
+
               <ChevronDown
                 size={17}
                 className={`transition-transform duration-300 ${
@@ -255,7 +276,9 @@ const Header = () => {
 
             <div
               className={`overflow-hidden transition-all duration-300 ${
-                shopOpen ? "max-h-[400px] pb-3 opacity-100" : "max-h-0 opacity-0"
+                shopOpen
+                  ? "max-h-[400px] pb-3 opacity-100"
+                  : "max-h-0 opacity-0"
               }`}
             >
               {categories.map((category) => (
@@ -298,6 +321,7 @@ const Header = () => {
 
           <div className="mt-7 flex items-center gap-2 text-[#B59461]">
             <Sparkles size={15} />
+
             <span className="text-[9px] tracking-[3px]">
               TIMELESS BEAUTY. ALWAYS.
             </span>
